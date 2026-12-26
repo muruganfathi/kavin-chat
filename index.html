@@ -198,7 +198,16 @@ function setStatus(message) {
   $("status").textContent = message;
   $("header-status").textContent = message;
 }
-
+// GOOGLE REDIRECT RESULT
+auth.getRedirectResult()
+  .then((result) => {
+    if (result.user) {
+      setStatus("Google Login Successful!");
+    }
+  })
+  .catch((error) => {
+    setStatus("Google Login Error: " + error.message);
+  });
 function showPanel(name) {
   const panels = {
     login: "loginPanel",
